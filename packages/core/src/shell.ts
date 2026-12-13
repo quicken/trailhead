@@ -517,6 +517,21 @@ export class Trailhead {
     const withoutTrailingSlash = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
     const activePath = withoutTrailingSlash(path);
 
+    // A section is current when any of its links goes into the app being shown, even if no link
+    // points exactly at the app's start address. Only the section is marked: apps change pages
+    // without telling the shell, so a marked inner link could go stale.
+    const within = (p: string, base: string) => {
+      const a = withoutTrailingSlash(p);
+      const b = withoutTrailingSlash(base);
+      return a === b || a.startsWith(b + "/");
+    };
+    nav.querySelectorAll(".shell-nav-section").forEach((section) => {
+      const holdsApp = Array.from(section.querySelectorAll("a")).some(
+        (link) => link.dataset.path !== undefined && within(link.dataset.path, activePath),
+      );
+      section.classList.toggle("shell-nav-section-active", holdsApp);
+    });
+
     nav.querySelectorAll("a").forEach((link) => {
       if (link.dataset.path !== undefined && withoutTrailingSlash(link.dataset.path) === activePath) {
         link.classList.add("shell-nav-item-active");

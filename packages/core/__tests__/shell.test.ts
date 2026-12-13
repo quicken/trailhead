@@ -376,6 +376,29 @@ describe('Trailhead shell — routing', () => {
     expect(document.querySelector('#shell-navigation a')!.classList.contains('shell-nav-item-active')).toBe(true);
   });
 
+  it.each([
+    { case: 'a link goes to a page inside the current app', path: '/demo/settings', active: true },
+    { case: 'a link goes to a page in another app', path: '/other/settings', active: false },
+    { case: 'a link only shares a name prefix with the app', path: '/demonstration/x', active: false },
+  ])('marks a nav section current only when $case', async ({ path, active }) => {
+    window.history.replaceState(null, '', '/demo/settings');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      json: async () => ({
+        apps: [{ id: 'demo', basePath: '/demo', src: 'demo' }],
+        nav: [{ type: 'section', label: 'System', order: 1, children: [{ type: 'link', label: 'Page', order: 1, href: path }] }],
+      }),
+    }));
+    document.body.innerHTML = '<nav id="shell-navigation"></nav><div id="shell-content"></div>';
+    const { adapter } = createFakeAdapter();
+
+    const trailhead = await Trailhead.create({ adapter });
+    trailhead.start();
+
+    const section = document.querySelector('#shell-navigation .shell-nav-section')!;
+    expect(section.classList.contains('shell-nav-section-active')).toBe(active);
+    expect(document.querySelector('#shell-navigation a')!.classList.contains('shell-nav-item-active')).toBe(false);
+  });
+
   it('clicking an internal nav link navigates through appBasePath instead of following the href', async () => {
     await startShell('/base/demo');
     const assignedHrefs: string[] = [];
