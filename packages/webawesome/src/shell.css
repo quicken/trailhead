@@ -96,6 +96,10 @@ body {
   border-left-color: #3b82f6;
 }
 
+.shell-nav-section-active > .shell-nav-section-header {
+  color: #3b82f6;
+}
+
 #shell-sidebar.collapsed .shell-nav-label {
   display: none;
 }
