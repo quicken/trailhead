@@ -84,6 +84,10 @@ body {
   border-left-color: #0972d3;
 }
 
+.shell-nav-section-active > .shell-nav-section-header {
+  color: white;
+}
+
 .shell-icon {
   margin-right: 12px;
   font-size: 18px;
