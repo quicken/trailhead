@@ -12,8 +12,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@herdingbits/trailhead-core": "^0.6.4",
-    "@herdingbits/trailhead-webawesome": "^0.5.6"
+    "@herdingbits/trailhead-core": "^0.6.5",
+    "@herdingbits/trailhead-webawesome": "^0.5.7"
   },
   "devDependencies": {
     "@awesome.me/webawesome": "^3.16.0",
